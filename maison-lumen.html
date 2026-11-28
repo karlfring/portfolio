@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maison Lumen · Karl Akpovi</title>
+<meta name="description" content="Étude de cas : à partir des commandes d'une boutique WooCommerce, un pipeline dbt et DuckDB et un rapport Power BI qui disent où chercher de nouveaux clients, qui cibler et par quel canal.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+<a class="back" href="./">Retour au portfolio</a>
+
+<header class="hero">
+  <div>
+  <h1>Maison Lumen</h1>
+  <p class="role">Où trouver de nouveaux clients ? Projet personnel sur données fictives, novembre 2026.</p>
+  <p class="meta">Python, dbt, DuckDB, SQL, Power BI, DAX, modèle en étoile</p>
+  <p>Une petite marque en ligne se demande souvent où trouver de nouveaux clients. Je ne fais pas de prospection, mais ses données de commandes peuvent dire où chercher, qui cibler et par quel canal. Pour le montrer, j'ai créé Maison Lumen, une marque fictive de foulards, d'accessoires et de décoration, avec près de quatre ans de commandes au format d'une boutique WooCommerce.</p>
+  <p class="links"><a href="https://github.com/karlfring/maison-lumen">Code source et documentation</a></p>
+  </div>
+</header>
+
+<main>
+<h2>Chiffres clés</h2>
+<table>
+  <tbody>
+    <tr><td>Période couverte</td><td class="num">janv. 2023 à oct. 2026</td></tr>
+    <tr><td>Commandes valides</td><td class="num">5&nbsp;995</td></tr>
+    <tr><td>Clients, dont revendeurs</td><td class="num">2&nbsp;642, dont 20</td></tr>
+    <tr><td>Chiffre d'affaires net</td><td class="num">1&nbsp;615&nbsp;048&nbsp;€</td></tr>
+    <tr><td>Modèles dbt</td><td class="num">12</td></tr>
+    <tr><td>Tests de qualité des données</td><td class="num">57</td></tr>
+  </tbody>
+</table>
+
+<h2>Pourquoi ce projet</h2>
+<p>Trouver de nouveaux clients ne commence pas forcément par acheter de la publicité. Les commandes passées disent déjà quels clients rapportent le plus, par quel canal ils sont arrivés, ce qu'ils ont acheté en premier et qui connaît la marque sans avoir encore acheté. Je voulais un projet qui parte d'une question métier et y réponde avec les données que toute boutique en ligne possède déjà.</p>
+<p>Les données sont fictives mais réalistes : elles reprennent les champs d'un export WooCommerce, avec ses défauts habituels (codes postaux sans le zéro initial, villes écrites de plusieurs façons, commandes de test, commandes sans compte client).</p>
+
+<h2>Fonctionnement</h2>
+<ol>
+  <li><strong>Génération des données.</strong> Un script Python produit les commandes, les lignes de commande, le catalogue de 110 produits et les abonnés à la newsletter, au format WooCommerce. La graine aléatoire est fixée pour que les résultats soient reproductibles.</li>
+  <li><strong>Pipeline local et gratuit.</strong> dbt Core et DuckDB tournent sur un simple ordinateur, sans serveur ni abonnement. Le projet s'installe et se construit en un double-clic sous Windows.</li>
+  <li><strong>Trois couches.</strong> Le staging nettoie les données brutes (codes postaux, villes, commandes de test). La couche intermédiaire enrichit les commandes et construit une ligne par client. Les marts livrent un modèle en étoile : clients, commandes, lignes de commande, produits et canaux d'acquisition.</li>
+  <li><strong>Segmentation.</strong> Chaque client reçoit un segment selon la récence, la fréquence et le montant de ses achats, ainsi que sa valeur sur ses douze premiers mois.</li>
+  <li><strong>Canaux d'acquisition.</strong> Ils sont déduits de l'attribution native de WooCommerce, disponible depuis février 2024. Les clients plus anciens sont classés « non suivi » plutôt que devinés.</li>
+  <li><strong>Restitution.</strong> Les marts sont exportés en Parquet puis chargés dans un rapport Power BI de quatre pages, avec une table de mesures DAX et un thème aux couleurs de la marque.</li>
+</ol>
+
+<h2>Ce que disent les données</h2>
+<h3>Vue d'ensemble</h3>
+<p>20&nbsp;% des clients font 54&nbsp;% du chiffre d'affaires. Trouver de nouveaux clients, c'est d'abord trouver des clients qui leur ressemblent.</p>
+<figure>
+  <img src="img/maison-lumen-vue.webp" srcset="img/maison-lumen-vue-800.webp 800w, img/maison-lumen-vue.webp 1100w" sizes="(max-width: 800px) 100vw, 1100px" width="1100" height="497" loading="lazy" decoding="async" alt="Page Vue d'ensemble du rapport Power BI : six indicateurs (1,62 M€ de chiffre d'affaires net, 6 000 commandes, panier moyen de 269 €, 40,62 % de taux de rachat, 54,03 % du CA fait par les 20 % meilleurs clients, 3 700 abonnés jamais acheteurs), la courbe du chiffre d'affaires mensuel et le CA par gamme.">
+  <figcaption>Six indicateurs, l'évolution du chiffre d'affaires et sa répartition par gamme.</figcaption>
+</figure>
+
+<h3>Le premier achat annonce la valeur du client</h3>
+<p>Les clients dont le premier achat est un article de mode dépensent environ 750&nbsp;€ sur leurs douze premiers mois, contre 490&nbsp;€ pour ceux arrivés par les foulards, pourtant le produit phare. Mettre la mode en avant auprès des nouveaux visiteurs peut attirer des clients plus rentables.</p>
+<figure>
+  <img src="img/maison-lumen-clients.webp" srcset="img/maison-lumen-clients-800.webp 800w, img/maison-lumen-clients.webp 1100w" sizes="(max-width: 800px) 100vw, 1100px" width="1100" height="497" loading="lazy" decoding="async" alt="Page Clients : chiffre d'affaires par segment de clients, dominé par les fidèles actifs, et valeur d'un client sur 12 mois selon la gamme du premier achat, la mode en tête avec environ 750 €.">
+  <figcaption>Chiffre d'affaires par segment et valeur sur douze mois selon la gamme du premier achat.</figcaption>
+</figure>
+
+<h3>Le canal compte autant que le volume</h3>
+<p>Un client rencontré en salon sur deux rachète, contre un sur cinq pour les campagnes Instagram. Le seuil de livraison offerte à 200&nbsp;€ fonctionne : environ 3,5 fois plus de commandes juste au-dessus du seuil que juste en dessous.</p>
+<figure>
+  <img src="img/maison-lumen-canaux.webp" srcset="img/maison-lumen-canaux-800.webp 800w, img/maison-lumen-canaux.webp 1100w" sizes="(max-width: 800px) 100vw, 1100px" width="1100" height="497" loading="lazy" decoding="async" alt="Page Canaux d'acquisition : valeur d'un client sur 12 mois par canal, tableau des clients et taux de rachat par canal (50,25 % en salon, 20,43 % pour les campagnes Instagram) et histogramme des commandes par tranche de panier, avec un pic à 200 € mis en évidence.">
+  <figcaption>Valeur et taux de rachat par canal, et commandes par tranche de panier de 20&nbsp;€.</figcaption>
+</figure>
+
+<h3>Des prospects qui connaissent déjà la marque</h3>
+<p>3&nbsp;729 abonnés à la newsletter n'ont jamais acheté, dont 2&nbsp;364 ont ouvert un e-mail dans les 90 derniers jours. La plupart se sont inscrits par la pop-up de bienvenue : une offre de première commande bien ciblée pourrait les convertir.</p>
+<figure>
+  <img src="img/maison-lumen-prospects.webp" srcset="img/maison-lumen-prospects-800.webp 800w, img/maison-lumen-prospects.webp 1100w" sizes="(max-width: 800px) 100vw, 1100px" width="1100" height="497" loading="lazy" decoding="async" alt="Page Géographie et prospects : les 15 villes qui comptent le plus de clients particuliers, Paris très largement en tête, et les abonnés newsletter qui n'ont jamais acheté par formulaire d'inscription, la pop-up de bienvenue en tête.">
+  <figcaption>Clients par ville et abonnés jamais acheteurs par formulaire d'inscription.</figcaption>
+</figure>
+
+<h2>Contrôle qualité</h2>
+<p>57 tests dbt vérifient chaque construction : unicité et présence des clés, relations entre tables, valeurs autorisées, codes postaux sur cinq chiffres, cohérence des totaux de commande et concordance entre la somme des lignes et le total de chaque commande. Si un test échoue, dbt ne construit pas les tables qui en dépendent.</p>
+
+<h2>Protection des données</h2>
+<p>Le projet est conçu pour être repris sur les données réelles d'une marque. Dans ce cas, les données restent sur un seul ordinateur, aucune donnée nominative n'apparaît dans le rapport et un script supprime l'ensemble des données en fin de mission, en produisant une attestation de suppression. Une convention de traitement des données encadre la mission.</p>
+
+<h2>Limites et suite</h2>
+<ul>
+  <li>Les données sont fictives : les chiffres illustrent la méthode, pas un marché réel.</li>
+  <li>L'attribution des canaux n'existe que depuis février 2024 : les clients plus anciens restent « non suivis ».</li>
+  <li>L'histogramme des paniers compte toutes les commandes valides, y compris celles des revendeurs et de l'étranger.</li>
+  <li>Prochaine étape : croiser la géographie des clients avec des données publiques (revenus de l'INSEE, commerces de la base Sirene) pour repérer les villes qui ressemblent aux meilleures zones de la marque.</li>
+</ul>
+
+<p class="small">Données entièrement fictives, générées par script. Maison Lumen n'existe pas ; toute ressemblance avec une marque réelle serait fortuite.</p>
+</main>
+
+<footer>
+  <p class="links">
+    <a href="./">Retour au portfolio</a>
+    <a href="https://www.linkedin.com/in/karlakpovi">LinkedIn</a>
+  </p>
+</footer>
+</div>
+</body>
+</html>
